@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Dossier — Grandes affaires criminelles</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Zilla+Slab:wght@400;500;600;700&family=Zilla+Slab+Highlight&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDE6D4;
+    --paper-2:#E4DAC1;
+    --card:#F5EFDF;
+    --ink:#211C15;
+    --ink-soft:#5B5140;
+    --line:#C9BC9C;
+    --red:#8E2A1E;
+    --red-soft:#B44432;
+    --navy:#2C3E4C;
+    --gold:#8C6A26;
+    --teal:#33665C;
+    --shadow: 2px 3px 0 rgba(33,28,21,0.08);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top left, rgba(255,255,255,0.35), transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Zilla Slab', serif;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      linear-gradient(rgba(33,28,21,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(33,28,21,0.02) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  a{color:inherit;}
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 22px 90px;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    padding:56px 22px 34px;
+    text-align:center;
+    position:relative;
+  }
+  .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:.28em;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Special Elite', monospace;
+    font-size:clamp(30px, 5vw, 50px);
+    line-height:1.15;
+    margin:0 0 10px;
+    letter-spacing:.01em;
+  }
+  h1 .stamp-red{color:var(--red); }
+  .subtitle{
+    max-width:520px;
+    margin:0 auto;
+    color:var(--ink-soft);
+    font-size:16.5px;
+    font-style:italic;
+  }
+  .folio-line{
+    margin-top:26px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:.08em;
+  }
+  .folio-line::before, .folio-line::after{
+    content:"";
+    height:1px; width:70px;
+    background:repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 10px);
+  }
+
+  /* ---------- LEGEND ---------- */
+  .legend{
+    display:flex; flex-wrap:wrap; gap:10px 18px;
+    justify-content:center;
+    margin:30px 0 8px;
+    padding:16px 20px;
+    background:rgba(255,255,255,0.35);
+    border:1px solid var(--line);
+    border-radius:2px;
+  }
+  .legend-item{
+    display:flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+  }
+  .dot{width:9px; height:9px; border-radius:50%; display:inline-block;}
+
+  /* ---------- INDEX / TOC ---------- */
+  nav.toc{
+    margin:34px 0 46px;
+  }
+  .toc-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:12px;
+    text-align:center;
+  }
+  .toc-group{margin-bottom:16px;}
+  .toc-group h3{
+    font-family:'Special Elite', monospace;
+    font-size:13px;
+    text-align:center;
+    color:var(--red);
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    margin:0 0 10px;
+  }
+  .chips{
+    display:flex; flex-wrap:wrap; gap:8px;
+    justify-content:center;
+  }
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    padding:6px 12px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    text-decoration:none;
+    color:var(--ink);
+    transition:all .15s ease;
+  }
+  .chip:hover{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .part-title{
+    font-family:'Special Elite', monospace;
+    font-size:22px;
+    color:var(--navy);
+    text-align:center;
+    margin:64px 0 30px;
+    position:relative;
+  }
+  .part-title span{
+    background:var(--paper);
+    padding:0 18px;
+    position:relative;
+    z-index:1;
+  }
+  .part-title::before{
+    content:"";
+    position:absolute; left:0; right:0; top:50%;
+    height:1px; background:var(--line);
+  }
+
+  /* ---------- FICHE (CASE CARD) ---------- */
+  .fiche{
+    display:flex;
+    margin-bottom:26px;
+    scroll-margin-top:24px;
+  }
+  .tab{
+    flex:0 0 46px;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    writing-mode:vertical-rl;
+    text-orientation:mixed;
+    letter-spacing:.15em;
+    border-radius:3px 0 0 3px;
+  }
+  .fiche-body{
+    flex:1;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:none;
+    border-radius:0 3px 3px 0;
+    box-shadow:var(--shadow);
+    padding:20px 24px 18px;
+  }
+  .fiche-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:14px;
+    flex-wrap:wrap;
+    border-bottom:1px dashed var(--line);
+    padding-bottom:10px;
+    margin-bottom:12px;
+  }
+  .fiche-title{
+    font-family:'Special Elite', monospace;
+    font-size:19px;
+    color:var(--ink);
+    margin:0;
+  }
+  .fiche-alt{
+    font-size:13px;
+    font-style:italic;
+    color:var(--ink-soft);
+  }
+
+  .fiche-desc{
+    font-size:14px;
+    line-height:1.55;
+    color:var(--ink-soft);
+    margin:0 0 14px;
+  }
+
+  .media-list{list-style:none; margin:0; padding:0;}
+  .media-row{
+    display:flex; align-items:center; gap:12px;
+    padding:7px 0;
+    border-bottom:1px solid rgba(201,188,156,0.5);
+  }
+  .media-row:last-child{border-bottom:none;}
+  .badge{
+    flex:0 0 auto;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:.06em;
+    padding:3px 8px;
+    border-radius:2px;
+    color:#fff;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .badge.livre{background:var(--gold);}
+  .badge.film{background:var(--red);}
+  .badge.serie{background:var(--navy);}
+  .badge.video{background:var(--teal);}
+
+  .media-label{
+    flex:1;
+    font-size:15px;
+  }
+  .media-label a{
+    text-decoration:none;
+    border-bottom:1px solid var(--ink-soft);
+  }
+  .media-label a:hover{color:var(--red); border-color:var(--red);}
+  .media-note{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+  .no-link{color:var(--ink-soft);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align:center;
+    margin-top:70px;
+    padding-top:26px;
+    border-top:1px dashed var(--line);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:.06em;
+  }
+
+  @media (max-width:560px){
+    .fiche{flex-direction:column;}
+    .tab{
+      flex-direction:row;
+      writing-mode:horizontal-tb;
+      width:100%;
+      height:26px;
+      border-radius:3px 3px 0 0;
+    }
+    .fiche-body{border-left:1px solid var(--line); border-top:none; border-radius:0 0 3px 3px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Archive personnelle — Pièces à consulter</div>
+    <h1>Dossier <span class="stamp-red">Affaires</span> Criminelles</h1>
+    <p class="subtitle">Guide affaire par affaire — livres, films, séries et documentaires à voir, classés et réunis en un seul dossier.</p>
+    <div class="folio-line">Classement par affaire</div>
+  </header>
+
+  <div class="legend">
+    <div class="legend-item"><span class="dot" style="background:var(--gold)"></span>Livre</div>
+    <div class="legend-item"><span class="dot" style="background:var(--red)"></span>Film</div>
+    <div class="legend-item"><span class="dot" style="background:var(--navy)"></span>Série documentaire</div>
+    <div class="legend-item"><span class="dot" style="background:var(--teal)"></span>Vidéo / reportage / interview</div>
+  </div>
+
+  <nav class="toc">
+    <div class="toc-title">Sommaire du dossier</div>
+    <div class="toc-group">
+      <h3>Affaires françaises</h3>
+      <div class="chips">
+        <a class="chip" href="#dutroux">Dutroux</a>
+        <a class="chip" href="#romand">J.-C. Romand</a>
+        <a class="chip" href="#ligonnes">Dupont de Ligonnès</a>
+        <a class="chip" href="#dils-heaulme">Dils &amp; Heaulmé</a>
+        <a class="chip" href="#moulinas">Moulinas / Agnès Marin</a>
+        <a class="chip" href="#jubillar">Jubillar</a>
+        <a class="chip" href="#daval">Daval</a>
+        <a class="chip" href="#flactif">Flactif</a>
+        <a class="chip" href="#emile">Émile</a>
+        <a class="chip" href="#maelys">Maëlys</a>
+        <a class="chip" href="#pull-over-rouge">Pull-over rouge</a>
+        <a class="chip" href="#mouzin-fourniret">Mouzin / Fourniret</a>
+        <a class="chip" href="#nuit-du-12">Maud Maréchal</a>
+        <a class="chip" href="#coulom">Jonathan Coulom</a>
+        <a class="chip" href="#fiona">Fiona</a>
+        <a class="chip" href="#taton">Typhaine Taton</a>
+        <a class="chip" href="#courjault">Véronique Courjault</a>
+        <a class="chip" href="#sauvage">Jacqueline Sauvage</a>
+        <a class="chip" href="#bacot">Valérie Bacot</a>
+        <a class="chip" href="#lola">Lola</a>
+      </div>
+    </div>
+    <div class="toc-group">
+      <h3>Affaires étrangères</h3>
+      <div class="chips">
+        <a class="chip" href="#mccann">Maddie McCann</a>
+        <a class="chip" href="#btk">BTK</a>
+        <a class="chip" href="#gacy">John Wayne Gacy</a>
+        <a class="chip" href="#bennett">Paris Bennett</a>
+        <a class="chip" href="#dahmer">Dahmer</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="part-title"><span>Affaires françaises</span></div>
+
+  <!-- 01 DUTROUX -->
+  <div class="fiche" id="dutroux">
+    <div class="tab">01 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Affaire Dutroux</h2>
+      </div>
+      <p class="fiche-desc">Marc Dutroux séquestre, viole et tue plusieurs jeunes filles en Belgique entre 1995 et 1996, dont Julie et Mélissa, mortes de faim dans une cache, et Sabine Dardenne et Laetitia Delhez, retrouvées vivantes. L'affaire révèle de graves failles dans l'enquête policière belge.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge film">Film</span><span class="media-label">Le Dossier Maldoror <span class="media-note">(2024, Canal+)</span></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/Vrz-VdPCEPA?si=M-H27UjVrGxxeRcb" target="_blank" rel="noopener">Faites entrer l'accusé</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/FHn77OvwaXM?si=0M52LEhlQypkqyJv" target="_blank" rel="noopener">Témoignage de Sabine Dardenne</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/ftqnVksXjiE?si=UVo0OsPKHV5Qd5wD" target="_blank" rel="noopener">100% Docs</a></span></li>
+        <li class="media-row"><span class="badge livre">Livre</span><span class="media-label">Quatorze mois <span class="media-note">— Carine Russo, mère de Mélissa</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 02 ROMAND -->
+  <div class="fiche" id="romand">
+    <div class="tab">02 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Jean-Claude Romand</h2>
+      </div>
+      <p class="fiche-desc">Pendant 18 ans, Jean-Claude Romand fait croire à son entourage qu'il est médecin à l'OMS, vivant en réalité de mensonges et d'argent extorqué à ses proches. En 1993, alors que la vérité est sur le point d'éclater, il tue sa femme, ses deux enfants et ses parents avant de tenter de se suicider.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge serie">Série</span><span class="media-label"><a href="https://mycan.al/decouverte/jean-claude-romand-le-double-je/h/28538827_50615" target="_blank" rel="noopener">Jean-Claude Romand, le double je</a> <span class="media-note">(Canal+)</span></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/dSFJlPQ2Yqo" target="_blank" rel="noopener">Au bout de l'enquête</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/zzTxz7nOOdo" target="_blank" rel="noopener">Faites entrer l'accusé</a></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 03 LIGONNES -->
+  <div class="fiche" id="ligonnes">
+    <div class="tab">03 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Dupont de Ligonnès</h2>
+      </div>
+      <p class="fiche-desc">En avril 2011, les corps de sa femme et de ses quatre enfants sont découverts enterrés sous la terrasse de leur maison à Nantes. Xavier Dupont de Ligonnès, principal suspect, s'est volatilisé et demeure introuvable à ce jour, malgré de nombreuses fausses pistes et un mystère toujours entier sur son sort.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge serie">Série</span><span class="media-label"><a href="https://mycan.al/decouverte/dupont-de-ligonnes-la-serie/h/17539450_50161" target="_blank" rel="noopener">Dupont de Ligonnès, la série</a> <span class="media-note">(Canal+)</span></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/bhwTnQJ6ugo?si=A69oDWtxyGxg6V-g" target="_blank" rel="noopener">100% Docs</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/vX7uFTCVg0s?si=yWT6bblD7RG3LJge" target="_blank" rel="noopener">Reportage</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/60V28P7uJs4?si=9Scdgk-czIyH4mf9" target="_blank" rel="noopener">Flic de l'enquête</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/AdWNNlJdohc?si=cAs2ebMcJIEIzmhn" target="_blank" rel="noopener">Édition spéciale — 13 ans</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/N_jk1zdtwUk?si=6zE7MdmX19nrkmqp" target="_blank" rel="noopener">Interview de la sœur</a></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 04 DILS / HEAULME -->
+  <div class="fiche" id="dils-heaulme">
+    <div class="tab">04 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Patrick Dils &amp; Francis Heaulmé</h2>
+      </div>
+      <p class="fiche-desc">En 1986, Patrick Dils, 16 ans, est condamné pour le meurtre de deux enfants à Montigny-lès-Metz. Il passera 15 ans en prison avant d'être finalement acquitté en 2002, le véritable coupable étant très probablement Francis Heaulmé, tueur en série itinérant impliqué dans de nombreux crimes non résolus.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/rl6kwyAe0zM?si=3h9SbgHWkEgj35z9" target="_blank" rel="noopener">Au bout de l'enquête</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/6kIwAvlnHH8?si=Kq2-AjhUExibDDO7" target="_blank" rel="noopener">Interview de Patrick Dils</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/udPyhd4qCvo?si=hL0eDLSMbTq2Vvl2" target="_blank" rel="noopener">Faites entrer l'accusé</a> <span class="media-note">(Francis Heaulmé)</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 05 MOULINAS -->
+  <div class="fiche" id="moulinas">
+    <div class="tab">05 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Mathieu Moulinas</h2>
+        <span class="fiche-alt">seul mineur condamné à la perpétuité en Europe — affaire Agnès Marin</span>
+      </div>
+      <p class="fiche-desc">En 2011, Agnès Marin, 13 ans, est tuée dans l'internat des Cévennes en Lozère par un autre élève, Mathieu Moulinas, alors âgé de 15 ans. Il est condamné à la réclusion criminelle à perpétuité, devenant le plus jeune condamné à cette peine en Europe.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge film">Film</span><span class="media-label">Parents à perpétuité</span></li>
+        <li class="media-row"><span class="badge livre">Livre</span><span class="media-label">Parents à perpétuité <span class="media-note">— écrit par les parents</span></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/PLtF6HtE9Qc?si=zGSq5K0ne5uy9syJ" target="_blank" rel="noopener">Adolescents et criminels</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/QWc6Xv8bjmM?si=s1dTLTZ9gk8E0kh1" target="_blank" rel="noopener">Au bout de l'enquête</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/5HU3oePEXts?si=9ID7n--rYSVBXa47" target="_blank" rel="noopener">100% Docs</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/j_16s6CyDnI?si=P_4Wt0Y9kyB62lZs" target="_blank" rel="noopener">Ça commence aujourd'hui</a> <span class="media-note">(le père de Mathieu Moulinas)</span></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/ImR1_Ex0NOM?si=PVM1a4_bDJp4IHwO" target="_blank" rel="noopener">Interview du père de Mathieu Moulinas</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/dYC2fAu6A4U?si=PFdRn2wmgxwGBqR8" target="_blank" rel="noopener">Témoignage du père d'Agnès Marin</a></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 06 JUBILLAR -->
+  <div class="fiche" id="jubillar">
+    <div class="tab">06 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Affaire Jubillar</h2>
+      </div>
+      <p class="fiche-desc">Delphine Jubillar, infirmière, disparaît sans laisser de trace dans la nuit du 15 au 16 décembre 2020 à Cagnac-les-Mines, dans le Tarn. Son corps n'a jamais été retrouvé. Son mari, Cédric Jubillar, est mis en examen pour meurtre et reste le principal suspect de cette disparition qui a fortement marqué l'opinion publique.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge serie">Série</span><span class="media-label"><a href="https://mycan.al/decouverte/affaire-jubillar-anatomie-d-une-disparition/h/29796578_50615" target="_blank" rel="noopener">Affaire Jubillar, anatomie d'une disparition</a> <span class="media-note">(Canal+)</span></span></li>
+        <li class="media-row"><span class="badge serie">Série</span><span class="media-label"><a href="https://mycan.al/decouverte/jubillar-l-heure-des-aveux/h/31819595_50161" target="_blank" rel="noopener">Jubillar, l'heure des aveux</a> <span class="media-note">(Canal+)</span></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/tv3O8bjrgIA?si=Od0pSjBZAr3Z1RdM" target="_blank" rel="noopener">Reportage</a></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 07 DAVAL -->
+  <div class="fiche" id="daval">
+    <div class="tab">07 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Affaire Daval</h2>
+      </div>
+      <p class="fiche-desc">En octobre 2017, Alexia Daval disparaît à Gray, en Haute-Saône. Son mari, Jonathann Daval, participe d'abord activement aux recherches et à une battue médiatisée, avant d'avouer l'avoir tuée. Le corps d'Alexia est retrouvé brûlé près d'un étang.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge serie">Série</span><span class="media-label"><a href="https://mycan.al/decouverte/daval-la-serie/h/15129769_50161" target="_blank" rel="noopener">Daval, la série</a> <span class="media-note">(Canal+)</span></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/6H0XwpXTt1Q?si=Qx9Lv4LNYTcX1GBE" target="_blank" rel="noopener">Faites entrer l'accusé</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/pYJUsh2uCyc?si=qTN7B5y9PlBvrsRN" target="_blank" rel="noopener">Ça commence aujourd'hui</a> <span class="media-note">(famille d'Alexia)</span></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/BIcsH0w6iAs?si=T8S-TYBtO-yjnNZb" target="_blank" rel="noopener">Reportage</a></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 08 FLACTIF -->
+  <div class="fiche" id="flactif">
+    <div class="tab">08 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Affaire Flactif</h2>
+        <span class="fiche-alt">tuerie du Grand-Bornand</span>
+      </div>
+      <p class="fiche-desc">En avril 2003, la famille Flactif — les parents et leurs trois enfants — disparaît de leur chalet du Grand-Bornand. David Hotyat, locataire d'un chalet appartenant à la famille et animé d'une rancœur tenace envers eux, avoue les avoir tués avec l'aide de complices avant de brûler leurs corps en forêt. Il est condamné à la perpétuité en 2006.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge serie">Série</span><span class="media-label"><a href="https://mycan.al/decouverte/l-affaire-flactif-une-jalousie-meurtriere/h/24796295_50001" target="_blank" rel="noopener">L'affaire Flactif, une jalousie meurtrière</a> <span class="media-note">(Canal+)</span></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/c_OT6OApEvA?si=gF8cSCevkvCCRqv9" target="_blank" rel="noopener">Faites entrer l'accusé</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/7D_M_4PNfuo?si=6no6ooESnxzfjAeS" target="_blank" rel="noopener">Au bout de l'enquête</a></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 09 EMILE -->
+  <div class="fiche" id="emile">
+    <div class="tab">09 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Affaire Émile</h2>
+      </div>
+      <p class="fiche-desc">Le petit Émile, 2 ans, disparaît le 8 juillet 2023 devant la maison de ses grands-parents au Haut-Vernet, dans les Alpes-de-Haute-Provence, lors d'une réunion de famille. Ses restes sont retrouvés plusieurs mois plus tard non loin du hameau, sans que les circonstances de sa mort n'aient été pleinement élucidées.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/ehmQECr51p8?si=zPTdeoJZ7N46QHLN" target="_blank" rel="noopener">Interview journaliste</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/IbPIzP41GpA?si=5KkRvy9BfsPxqaVi" target="_blank" rel="noopener">Interview du maire</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/KNKQS_pAFfk" target="_blank" rel="noopener">Reportage Arte</a> <span class="media-note">— le pensionnat où travaillait le grand-père d'Émile</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 10 MAELYS -->
+  <div class="fiche" id="maelys">
+    <div class="tab">10 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Affaire Maëlys</h2>
+      </div>
+      <p class="fiche-desc">En août 2017, Maëlys de Araujo, 8 ans, disparaît lors d'un mariage en Isère. Nordahl Lelandais, invité de la soirée, est reconnu coupable de son enlèvement et de son meurtre. Il finira par indiquer l'endroit où il avait dissimulé le corps de la fillette, retrouvé un an plus tard.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/n_cvfOivxkw" target="_blank" rel="noopener">Ça commence aujourd'hui</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/EWdky00dkc8?si=a0qLwKYYqz0M1aP7" target="_blank" rel="noopener">Faites entrer l'accusé</a> <span class="media-note">(Nordahl Lelandais)</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 11 PULL-OVER ROUGE -->
+  <div class="fiche" id="pull-over-rouge">
+    <div class="tab">11 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">L'affaire du pull-over rouge</h2>
+        <span class="fiche-alt">Dolorès Ramblat, Christian Ranucci, Jean-Baptiste Ramblat</span>
+      </div>
+      <p class="fiche-desc">En 1974, la petite Marie-Dolorès Rambla est enlevée et tuée à Marseille. Christian Ranucci est arrêté, condamné et guillotiné en 1976 — l'une des dernières exécutions capitales en France — mais son innocence est depuis mise en doute par de nombreux éléments du dossier, popularisés par le livre "Le Pull-over rouge" de Gilles Perrault. Des décennies plus tard, le frère de la victime, Jean-Baptiste Ramblat, est lui-même mêlé à une autre affaire criminelle.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge serie">Série</span><span class="media-label"><a href="https://mycan.al/decouverte/dolores-la-malediction-du-pull-over-rouge/h/17082834_50001" target="_blank" rel="noopener">Dolorès, la malédiction du pull-over rouge</a> <span class="media-note">(Canal+)</span></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/xJYhBcZYHq0?si=I4mqX942M84gxuh7" target="_blank" rel="noopener">Au bout de l'enquête</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/KeK-T5Jqt2g?si=zeM14O1p2B8UWnRx" target="_blank" rel="noopener">Faites entrer l'accusé</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/xlYovfV-8b8?si=taVgV_i3UPEMV921" target="_blank" rel="noopener">Canal Crime</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/XkN4aWQ5LOA?si=gsytFFCiwMTVMwQb" target="_blank" rel="noopener">100% Docs</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/7MtzljO2t6g?si=XQaVFHtYiyfH-FO_" target="_blank" rel="noopener">Contre-enquête</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/OsNDHBEx94U?si=y4t6YItSY7o1RVuo" target="_blank" rel="noopener">Faites entrer l'accusé</a> <span class="media-note">(Jean-Baptiste Ramblat)</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 12 MOUZIN / FOURNIRET -->
+  <div class="fiche" id="mouzin-fourniret">
+    <div class="tab">12 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Estelle Mouzin &amp; Michel Fourniret</h2>
+      </div>
+      <p class="fiche-desc">Estelle Mouzin, 9 ans, disparaît en 2003 à Guermantes. Le tueur en série Michel Fourniret, déjà condamné pour plusieurs meurtres commis avec son épouse Monique Olivier, finira par avouer ce crime des années plus tard. Fourniret meurt en détention en 2021 ; Monique Olivier est condamnée en 2024 pour sa complicité dans plusieurs de ces meurtres.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/5W6d89hl_2w?si=P9Iz9aOOzpLqBfao" target="_blank" rel="noopener">Faites entrer l'accusé</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/QQiXa4FvCUU?si=tsY128LY_LsqM-Sm" target="_blank" rel="noopener">Monique Olivier</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/YHtb6FJ3Adg?si=EY1PCQqDP6LX_byE" target="_blank" rel="noopener">Estelle Mouzin</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/tjq4qD5umVE?si=wqLSNhT9TzA0SK37" target="_blank" rel="noopener">Le procureur chargé du dossier</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/pDKg6AgSj9A?si=YvUifWJ9lmINxcCI" target="_blank" rel="noopener">Reportage</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/4rNO-JJeKgo?si=-wt28iXUGQNh8Ja3" target="_blank" rel="noopener">Reportage</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/QVDewmUNiWc?si=zhIio2ixuoApvM9X" target="_blank" rel="noopener">Ça commence aujourd'hui</a> <span class="media-note">(avocat du fils de Fourniret)</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 13 NUIT DU 12 -->
+  <div class="fiche" id="nuit-du-12">
+    <div class="tab">13 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Affaire Maud Maréchal</h2>
+        <span class="fiche-alt">La Nuit du 12</span>
+      </div>
+      <p class="fiche-desc">Dans la nuit du 12 octobre 2016, Maud Marechal est brûlée vive à Grenoble en rentrant d'une soirée. L'enquête, restée non résolue pendant des années, a inspiré le film "La Nuit du 12", récompensé aux César, qui interroge notamment le traitement judiciaire des féminicides.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge film">Film</span><span class="media-label">La Nuit du 12</span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/wShOYNEtnYg?si=NJvzklR9O-nIg_6G" target="_blank" rel="noopener">Reportage</a></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 14 JONATHAN COULOM -->
+  <div class="fiche" id="coulom">
+    <div class="tab">14 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Affaire Jonathan Coulom</h2>
+        <span class="fiche-alt">Martin Ney, l'homme à la cagoule noire</span>
+      </div>
+      <p class="fiche-desc">En avril 2004, Jonathan Coulom, 10 ans, est enlevé de nuit dans un centre de vacances à Saint-Brévin-les-Pins. Son corps est retrouvé lesté dans un étang près de Guérande. Après 22 ans d'enquête, le tueur en série allemand Martin Ney, déjà condamné pour plusieurs meurtres d'enfants outre-Rhin, est reconnu coupable de ce crime en 2026.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/V8dZF_cX0O4?si=TI52rn6oMvS5C3VH" target="_blank" rel="noopener">Au bout de l'enquête</a></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 15 FIONA -->
+  <div class="fiche" id="fiona">
+    <div class="tab">15 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Affaire Fiona</h2>
+      </div>
+      <p class="fiche-desc">Fiona Mackheda, 5 ans, disparaît en mai 2013 à Clermont-Ferrand. Sa mère et son compagnon sont condamnés pour son meurtre, mais le corps de la fillette n'a jamais été retrouvé malgré de nombreuses recherches, laissant l'affaire partiellement inachevée.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/ONta2Z7oDco?si=ykay-mHkMCRXJ8Zn" target="_blank" rel="noopener">Reportage</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/SBXCB9sEEUo?si=MQZK_5nI-nfWhi6c" target="_blank" rel="noopener">Reportage</a></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 16 TYPHAINE TATON -->
+  <div class="fiche" id="taton">
+    <div class="tab">16 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Affaire Typhaine Taton</h2>
+      </div>
+      <p class="fiche-desc">En juin 2009, Typhaine Taton, 5 ans, est déclarée disparue par sa mère à Aulnoye-Aymeries, dans le Nord. Cinq mois plus tard, la mère et son compagnon avouent l'avoir tuée après des maltraitances répétées, alors qu'ils avaient fait croire pendant tout ce temps à un enlèvement.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/0q6gzC5EHLk?si=zitTrd_eMGkBTbD9" target="_blank" rel="noopener">Reportage</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/KdrMd11D6LE?si=ifYvrAs_RyTT9iL7" target="_blank" rel="noopener">Reportage</a></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 17 COURJAULT -->
+  <div class="fiche" id="courjault">
+    <div class="tab">17 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Affaire Véronique Courjault</h2>
+      </div>
+      <p class="fiche-desc">En 2006, Véronique Courjault avoue avoir tué trois de ses nouveau-nés en Corée du Sud et en France, dissimulant les corps de deux d'entre eux dans le congélateur familial. L'affaire, révélée en 2006, interroge sur le déni de grossesse et pose des questions cliniques et judiciaires inédites.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/Jo0Rt7djHKQ?si=DRwkm39zoHSUSy7T" target="_blank" rel="noopener">Faites entrer l'accusé</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/9IKo2U-kjio?si=rVT3GDxOlaoRYDUl" target="_blank" rel="noopener">100% Docs</a></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 18 SAUVAGE -->
+  <div class="fiche" id="sauvage">
+    <div class="tab">18 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Affaire Jacqueline Sauvage</h2>
+      </div>
+      <p class="fiche-desc">Après des décennies de violences conjugales et l'inceste subi par ses enfants, Jacqueline Sauvage tue son mari de trois coups de fusil en 2012. Condamnée à dix ans de réclusion en 2014, elle bénéficie d'une grâce présidentielle en 2016, dans une affaire qui relance le débat sur la légitime défense des victimes de violences conjugales.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge film">Film</span><span class="media-label">C'était lui ou moi</span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/gO-d6mDCHa8?si=1ZBbcOzUqSfug1qm" target="_blank" rel="noopener">Au bout de l'enquête</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/XostQlIESQc?si=Cyt-JqoHqGI7Z5vO" target="_blank" rel="noopener">Témoignage de Jacqueline Sauvage</a></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 19 BACOT -->
+  <div class="fiche" id="bacot">
+    <div class="tab">19 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Affaire Valérie Bacot</h2>
+      </div>
+      <p class="fiche-desc">Violée dès l'adolescence par son beau-père puis contrainte de l'épouser, Valérie Bacot subit pendant des années violences et prostitution forcée avant de le tuer en 2016, avec l'aide de ses enfants. Jugée en 2021, elle est condamnée à quatre ans, dont deux avec sursis, une décision saluée comme une reconnaissance de l'emprise subie.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/6Uz0O5OX63o?si=aAdNSXSTDFW8-TkH" target="_blank" rel="noopener">Faites entrer l'accusé</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/nwax-EdNYMA?si=tzckMkhyBufFdHh9" target="_blank" rel="noopener">Témoignage</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/1DrcFK5gk9k?si=JoQuUb_u2uiFySwK" target="_blank" rel="noopener">Reportage</a></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 20 LOLA -->
+  <div class="fiche" id="lola">
+    <div class="tab">20 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Affaire Lola</h2>
+      </div>
+      <p class="fiche-desc">En octobre 2022, Lola, 12 ans, est enlevée puis tuée dans un immeuble parisien par une femme en situation irrégulière, sous le coup d'une obligation de quitter le territoire. Ce crime particulièrement choquant relance en France le débat sur la politique migratoire et l'exécution des mesures d'éloignement.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/azH1SJdSdYQ?si=3dPvTw2FRiPxxC_M" target="_blank" rel="noopener">Au bout de l'enquête</a></span></li>
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtu.be/NTobPSTALdU?si=DdHUs6jh4xtax5K5" target="_blank" rel="noopener">Ça commence aujourd'hui</a></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="part-title"><span>Affaires étrangères</span></div>
+
+  <!-- 21 MCCANN -->
+  <div class="fiche" id="mccann">
+    <div class="tab">21 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Affaire Maddie McCann</h2>
+      </div>
+      <p class="fiche-desc">En mai 2007, la petite Madeleine McCann, 3 ans, disparaît d'un appartement de vacances au Portugal pendant que ses parents dînent à proximité. Malgré une couverture médiatique mondiale et des années d'enquête, l'affaire reste non résolue ; un suspect allemand est aujourd'hui privilégié par les enquêteurs.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge serie">Série</span><span class="media-label">Série Netflix</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 22 BTK -->
+  <div class="fiche" id="btk">
+    <div class="tab">22 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">BTK</h2>
+      </div>
+      <p class="fiche-desc">Dennis Rader, surnommé "BTK" (Bind, Torture, Kill), tue au moins dix personnes dans la région de Wichita, aux États-Unis, entre 1974 et 1991, tout en narguant la police et les médias par des courriers. Il n'est arrêté qu'en 2005, après avoir mené une vie ordinaire de père de famille et responsable religieux pendant des décennies.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge serie">Série</span><span class="media-label"><a href="https://www.netflix.com/fr/title/81678043" target="_blank" rel="noopener">Série Netflix</a></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 23 GACY -->
+  <div class="fiche" id="gacy">
+    <div class="tab">23 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">John Wayne Gacy</h2>
+      </div>
+      <p class="fiche-desc">Entrepreneur respecté et animateur de fêtes déguisé en clown, John Wayne Gacy viole et tue au moins 33 jeunes hommes et adolescents dans la région de Chicago entre 1972 et 1978, enterrant la plupart des corps sous sa propre maison. Il est exécuté en 1994.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge serie">Série</span><span class="media-label"><a href="https://www.netflix.com/fr/title/81298614" target="_blank" rel="noopener">Série Netflix</a></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 24 PARIS BENNETT -->
+  <div class="fiche" id="bennett">
+    <div class="tab">24 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Affaire Paris Bennett</h2>
+      </div>
+      <p class="fiche-desc">En 2007 à Abilene, au Texas, Paris Bennett, 13 ans, poignarde à mort sa petite sœur Ella, 4 ans, pour se venger de leur mère. L'affaire, portée par un jeune âge inhabituel pour un tel crime, interroge sur les origines de la violence et le passif familial du garçon.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge video">Vidéo</span><span class="media-label"><a href="https://youtube.com/playlist?list=PLgnB8uQFn2C_YrbZmj3vUCilYgg4a5rdF&si=VZK0JDtXiIeqsCq5" target="_blank" rel="noopener">Playlist YouTube</a></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 25 DAHMER -->
+  <div class="fiche" id="dahmer">
+    <div class="tab">25 · DOSSIER</div>
+    <div class="fiche-body">
+      <div class="fiche-head">
+        <h2 class="fiche-title">Jeffrey Dahmer</h2>
+      </div>
+      <p class="fiche-desc">Entre 1978 et 1991, Jeffrey Dahmer tue et mutile 17 hommes et adolescents à Milwaukee, poussant l'horreur jusqu'au cannibalisme et à la conservation de restes de ses victimes. Arrêté en 1991, il est tué en prison en 1994 par un codétenu.</p>
+      <ul class="media-list">
+        <li class="media-row"><span class="badge serie">Série</span><span class="media-label"><a href="https://mycan.al/decouverte/mon-fils-jeffrey-au-coeur-de-la-famille-dahmer/h/25529762_50662" target="_blank" rel="noopener">Mon fils Jeffrey, au cœur de la famille Dahmer</a> <span class="media-note">— confessions du père, meilleur que la série (Canal+)</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>Dossier compilé le 1er août 2026 — 25 affaires, à mettre à jour au fil des découvertes</footer>
+
+</div>
+</body>
+</html>
